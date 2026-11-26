@@ -61,7 +61,9 @@ CREATE TABLE IF NOT EXISTS wmf_dev_metrics.phabricator_interaction (
         COMMENT 'Numeric transaction ID. Not stable enough to key on alone.'
 )
 USING ICEBERG
-PARTITIONED BY (months(`dt`))
+-- Yearly: the whole history is about 1 GB, so monthly partitions would only hold
+-- files of a few MB, far from the target file size below.
+PARTITIONED BY (years(`dt`))
 TBLPROPERTIES (
     'write.distribution-mode' = 'hash',
     -- Goal of the table maintenance rewrite_data_files compaction, and upper

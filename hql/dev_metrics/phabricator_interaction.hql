@@ -56,7 +56,7 @@ CREATE OR REPLACE TEMPORARY VIEW raw (
 -- Partition-pruning bounds (SPARK 4+ ONLY, currently disabled).
 -- Derive the dt range of the real interactions in this batch into session
 -- variables, then reference them as foldable constants in the upsert ON clause
--- (step 2) to statically prune the target scan to the covering months(dt)
+-- (step 2) to statically prune the target scan to the covering years(dt)
 -- partitions. Bounds come from the source itself, so they always cover every
 -- upserted source.dt; and because interaction_id (the upsert key) carries an
 -- immutable transaction dt, a matching target row shares that dt -- so pruning
@@ -140,7 +140,7 @@ USING (
 ON  target.provider       = source.provider
 AND target.interaction_id = source.interaction_id
 -- Static, foldable bounds (SPARK 4+): prune the target scan to the covering
--- months(dt). Enable together with the DECLARE/SET VARIABLE block above.
+-- years(dt). Enable together with the DECLARE/SET VARIABLE block above.
 -- AND target.dt             >= dt_lower
 -- AND target.dt             <= dt_upper
 WHEN MATCHED THEN UPDATE SET *
