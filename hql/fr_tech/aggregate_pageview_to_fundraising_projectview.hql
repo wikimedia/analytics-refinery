@@ -57,9 +57,12 @@
 --         year, month, day, hour
 
 SET parquet.compression = SNAPPY;
+-- hour is a dynamic partition so that an empty result leaves the existing
+-- partition untouched instead of overwriting it with nothing.
+SET spark.sql.sources.partitionOverwriteMode=dynamic;
 
 INSERT OVERWRITE TABLE ${destination_table}
-    PARTITION(year=${year},month=${month},day=${day},hour=${hour})
+    PARTITION(year=${year},month=${month},day=${day},hour)
     SELECT /*+ COALESCE(${coalesce_partitions}) */
         project,
         language_variant,
@@ -72,7 +75,8 @@ INSERT OVERWRITE TABLE ${destination_table}
         referer_class,
         referer_name,
 
-        SUM(view_count) AS view_count
+        SUM(view_count) AS view_count,
+        ${hour} AS hour
     FROM
         ${source_table}
     WHERE year=${year} AND month=${month} AND day=${day} AND hour=${hour}
@@ -87,3 +91,4 @@ INSERT OVERWRITE TABLE ${destination_table}
         country,
         referer_class,
         referer_name
+	

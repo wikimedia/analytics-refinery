@@ -30,16 +30,20 @@ LOCATION '${destination_directory}';
 
 SET hive.exec.dynamic.partition = true;
 SET hive.exec.dynamic.partition.mode = nonstrict;
+-- hour is a dynamic partition so that an empty result leaves the existing
+-- partition untouched instead of overwriting it with nothing.
+SET spark.sql.sources.partitionOverwriteMode=dynamic;
 
 
 INSERT OVERWRITE TABLE ${destination_table}
-    PARTITION(year=${year},month=${month},day=${day}, hour=${hour})
+    PARTITION(year=${year},month=${month},day=${day}, hour)
     SELECT /*+ COALESCE(${coalesce_partitions}) */
         dt,
         event.i as event_id,
         event.r as sample_rate,
         event.n as log_length,
-        event.l as banner_history_log
+        event.l as banner_history_log,
+        ${hour} AS hour
     FROM
         ${source_table}
     WHERE

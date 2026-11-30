@@ -43,6 +43,10 @@ PARTITIONED BY (
 OPTIONS ('compression'='gzip')
 LOCATION '${destination_directory}';
 
+-- hour is a dynamic partition so that an empty result leaves the existing
+-- partition untouched instead of overwriting it with nothing.
+SET spark.sql.sources.partitionOverwriteMode=dynamic;
+
 
 WITH filtered_data AS (
     SELECT
@@ -74,7 +78,7 @@ WITH filtered_data AS (
 
 
 INSERT OVERWRITE TABLE ${destination_table}
-PARTITION(year=${year}, month=${month}, day=${day}, hour=${hour})
+PARTITION(year=${year}, month=${month}, day=${day}, hour)
 
 SELECT /*+ REPARTITION(${coalesce_partitions}) */
     dt,
@@ -94,7 +98,8 @@ SELECT /*+ REPARTITION(${coalesce_partitions}) */
     parse_url(url, 'QUERY', 'device') AS device,
     cast(parse_url(url, 'QUERY', 'recordImpressionSampleRate') AS float) AS sample_rate,
     COUNT(*) AS request_count,
-    cast(COUNT(*) / cast(parse_url(url, 'QUERY', 'recordImpressionSampleRate') AS float) AS bigint) AS normalized_request_count
+    cast(COUNT(*) / cast(parse_url(url, 'QUERY', 'recordImpressionSampleRate') AS float) AS bigint) AS normalized_request_count,
+    ${hour} AS hour
 FROM
     filtered_data
 WHERE
