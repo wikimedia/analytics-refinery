@@ -17,7 +17,7 @@
 --         -d coalesce_partitions=32
 --
 
-DROP TABLE IF EXISTS ${destination_table};
+DROP TABLE IF EXISTS ${destination_table} PURGE;
 
 CREATE TABLE ${destination_table}
 

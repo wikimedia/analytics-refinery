@@ -30,7 +30,7 @@
 SET spark.sql.mapKeyDedupPolicy = LAST_WIN;
 
 -- makes this script idempotent
-DROP TABLE IF EXISTS ${category_and_media_with_usage_map_table};
+DROP TABLE IF EXISTS ${category_and_media_with_usage_map_table} PURGE;
 
 CREATE EXTERNAL TABLE ${category_and_media_with_usage_map_table} (
     `page_id`             BIGINT                        COMMENT 'commonswiki page_id of the category in question',

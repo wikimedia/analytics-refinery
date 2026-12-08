@@ -49,7 +49,7 @@
 -- Note: run all of this file. If you run only the INSERT statement again, you get the rows two times.
 --
 
-DROP TABLE IF EXISTS ${destination_table}
+DROP TABLE IF EXISTS ${destination_table} PURGE
 ;
 
 

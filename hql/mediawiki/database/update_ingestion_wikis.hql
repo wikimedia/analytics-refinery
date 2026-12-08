@@ -16,7 +16,7 @@ SET spark.sql.sources.compression.codec = none;
 --   The insert overwrite will drop the table we are reading from. To avoid
 --   this we need a temp table to hold the data temporarily.
 --
-DROP TABLE IF EXISTS wmf.temp_ingestion_wikis;
+DROP TABLE IF EXISTS wmf.temp_ingestion_wikis PURGE;
 
 CREATE TABLE wmf.temp_ingestion_wikis AS
 SELECT
@@ -48,4 +48,4 @@ ORDER BY
   wiki_group, wiki_db;
 
 -- Drop the temp table
-DROP TABLE wmf.temp_ingestion_wikis;
+DROP TABLE wmf.temp_ingestion_wikis PURGE;
