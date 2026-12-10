@@ -54,7 +54,8 @@
               "top_historical_webrequest",
               "datacenter",
               "is_thumb_generated",
-              "x_kapow_estimate"
+              "x_kapow_estimate",
+              "was_search_response"
           ]
         },
         "dimensionsSpec": {
@@ -105,6 +106,7 @@
               "datacenter",
               "is_thumb_generated",
               "x_kapow_estimate",
+              "was_search_response",
               "is_api"
           ]
         },

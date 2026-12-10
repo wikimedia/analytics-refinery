@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS ${destination_table} (
     datacenter                string,
     is_thumb_generated        string,
     x_kapow_estimate          string,
+    was_search_response       string,
     -- Fields to be used as metricsas HiveToDruid
     -- uses the same names for Hive fields and druid metrics
     aggregated_response_size  bigint,
@@ -132,6 +133,7 @@ WITH prepared_data AS (
         datacenter,
         is_thumb_generated,
         x_kapow_estimate,
+        was_search_response,
         -- Special fields
         response_size AS aggregated_response_size,
         time_firstbyte AS aggregated_time_firstbyte,
