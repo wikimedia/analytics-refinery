@@ -55,6 +55,7 @@
               "datacenter",
               "is_thumb_generated",
               "x_kapow_estimate",
+              "esi_includes",
               "was_search_response"
           ]
         },
@@ -107,6 +108,7 @@
               "is_thumb_generated",
               "x_kapow_estimate",
               "was_search_response",
+              "esi_includes",
               "is_api"
           ]
         },

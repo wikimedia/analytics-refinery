@@ -64,8 +64,9 @@ CREATE EXTERNAL TABLE IF NOT EXISTS `webrequest_sampled` (
     `top_historical_webrequest`  string  COMMENT '',
     `datacenter`                 string  COMMENT '',
     `is_thumb_generated`         string  COMMENT '',
-    `x_kapow_estimate`           string  COMMENT 'Kapow estimated score computed on edge server'
-    `was_search_response`        string  COMMENT '1 if the request hit Cirrussearch'
+    `x_kapow_estimate`           string  COMMENT 'Kapow estimated score computed on edge server',
+    `was_search_response`        string  COMMENT '1 if the request hit Cirrussearch',
+    `esi_includes`               string  COMMENT 'the number of ESI fragments parsed on a text/html response'
 ) PARTITIONED BY (
     `year`              int     COMMENT 'Unpadded year of request',
     `month`             int     COMMENT 'Unpadded month of request',
